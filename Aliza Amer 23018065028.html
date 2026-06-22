@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aliza Amer – Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #e8eaf0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 30px 10px;
+    }
+
+    .resume {
+      width: 794px;
+      background: #fff;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOP HEADER ── */
+    .header {
+      background: #fff;
+      padding: 28px 32px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 0 24px;
+      align-items: start;
+      border-bottom: 2px solid #2b3a8c;
+    }
+
+    .header-left h1 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a2560;
+      letter-spacing: 0.5px;
+    }
+
+    .header-left .title {
+      font-size: 0.85rem;
+      color: #5a6a9a;
+      font-weight: 600;
+      margin-top: 2px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .header-left .summary {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #444;
+      line-height: 1.6;
+      max-width: 340px;
+    }
+
+    .header-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #c5cae0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .header-photo svg {
+      width: 60px;
+      height: 60px;
+      fill: #7a8abf;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+      min-width: 190px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: #333;
+    }
+
+    .contact-icon {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #2b3a8c;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg { width: 12px; height: 12px; fill: #2b3a8c; }
+
+    /* ── BODY: two-column ── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    /* LEFT column */
+    .col-left {
+      padding: 22px 24px 24px 32px;
+      border-right: 1.5px solid #e0e4f0;
+    }
+
+    /* RIGHT column */
+    .col-right {
+      padding: 22px 32px 24px 24px;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #1a2560;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 2px solid #2b3a8c;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    /* ── WORK EXPERIENCE ── */
+    .work-section { margin-bottom: 22px; }
+
+    .work-item-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #1a2560;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .work-na {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 3px;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-section { margin-bottom: 0; }
+
+    .edu-item {
+      margin-bottom: 16px;
+      position: relative;
+      padding-left: 12px;
+    }
+
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 0;
+      width: 3px;
+      background: #2b3a8c;
+      border-radius: 2px;
+    }
+
+    .edu-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #1a2560;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .edu-degree {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #222;
+      margin-top: 2px;
+    }
+
+    .edu-school {
+      font-size: 0.7rem;
+      font-style: italic;
+      color: #5a6a9a;
+      margin-top: 1px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .edu-meta {
+      font-size: 0.7rem;
+      color: #666;
+      margin-top: 3px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-section { margin-bottom: 22px; }
+
+    .skill-tag {
+      display: inline-block;
+      background: #d6daf0;
+      color: #1a2560;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 3px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+      width: 100%;
+    }
+
+    .skill-tag span {
+      color: #444;
+      font-weight: 400;
+    }
+
+    /* ── PROJECTS ── */
+    .project-item {
+      margin-bottom: 16px;
+    }
+
+    .project-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #1a2560;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .project-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #222;
+      margin-top: 2px;
+    }
+
+    .project-desc {
+      font-size: 0.71rem;
+      color: #555;
+      line-height: 1.55;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .resume { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="resume">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Aliza Amer</h1>
+      <div class="title">Software Engineer</div>
+      <p class="summary">
+        Motivated Software Engineering student with hands-on experience in C++,
+        Android application development (Kotlin/Java). Demonstrated ability to
+        deliver real-world solutions. Strong foundation in database, OOP, and
+        network configuration. Actively seeking an internship to apply technical
+        expertise, contribute to a collaborative team, and grow within the
+        software industry.
+      </p>
+    </div>
+
+    <!-- Profile Photo placeholder -->
+    <div class="header-photo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+      </svg>
+    </div>
+
+    <!-- Contact -->
+    <div class="header-contact">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        alizayamer2525@gmail.com
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        03258942525
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        Mag Town, Sialkot, Pakistan
+      </div>
+    </div>
+  </div><!-- /header -->
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-left">
+
+      <!-- Work Experience -->
+      <div class="work-section">
+        <div class="section-title">Work Experience</div>
+        <div class="work-item-label">Title / Position</div>
+        <div class="work-na">N/A</div>
+      </div>
+
+      <!-- Education -->
+      <div class="edu-section">
+        <div class="section-title">Education</div>
+
+        <div class="edu-item">
+          <div class="edu-label">Study Program</div>
+          <div class="edu-degree">Bachelor of Science in Software Engineering</div>
+          <div class="edu-school">University of Management and Technology</div>
+          <div class="edu-meta">Sep 2023 – Present &nbsp;|&nbsp; Sialkot, Pakistan &nbsp;|&nbsp; 2.81 (ongoing)</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-label">Study Program</div>
+          <div class="edu-degree">FSC Pre-Engineering</div>
+          <div class="edu-school">GC Women University</div>
+          <div class="edu-meta">2020 – 2022 &nbsp;|&nbsp; Sialkot, Pakistan</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-label">Study Program</div>
+          <div class="edu-degree">Matriculation</div>
+          <div class="edu-school">ELC — Kids Club Grammar School</div>
+          <div class="edu-meta">2018 – 2020 &nbsp;|&nbsp; Sialkot, Pakistan</div>
+        </div>
+      </div>
+
+    </div><!-- /col-left -->
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-right">
+
+      <!-- Skills -->
+      <div class="skills-section">
+        <div class="section-title">Skills</div>
+
+        <div class="skill-tag">
+          <strong>Languages:</strong> <span> C++ | Java | Kotlin | Python | SQL</span>
+        </div>
+        <div class="skill-tag">
+          <strong>Mobile Dev:</strong> <span> Android Studio | Kotlin | Java | XML Layouts</span>
+        </div>
+        <div class="skill-tag">
+          <strong>Databases &amp; Networking:</strong> <span> SQL | DHCP/DNS/HTTP/RIP | LAN/WAN | Routing &amp; Switching</span>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="section-title">Projects</div>
+
+      <div class="project-item">
+        <div class="project-label">Project Name</div>
+        <div class="project-name">Secure Company Network System (Computer Networks)</div>
+        <p class="project-desc">
+          Simulation · Cisco Packet Tracer. A full-scale network simulation implementing
+          Star, Ring, and Mesh topologies for a multi-department company. Configured FTP,
+          Email, DHCP, DNS, and HTTP servers with router and wireless router integration
+          to ensure end-to-end connectivity. Deployed RIP routing across multiple subnets
+          with inter-VLAN communication. Validated network reliability and security via
+          Cisco Packet Tracer simulation tools.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-label">Project Name</div>
+        <div class="project-name">Bus Traveling Management System (Database)</div>
+        <p class="project-desc">
+          Designed and implemented a relational database system to manage bus schedules,
+          ticketing, and passenger data. Developed an optimized ERD and utilized SQL
+          (queries, triggers, and stored procedures) for efficient data processing.
+          Applied normalization techniques to ensure data integrity, reduce redundancy,
+          and enhance system performance.
+        </p>
+      </div>
+
+    </div><!-- /col-right -->
+  </div><!-- /body -->
+</div><!-- /resume -->
+</body>
+</html>
